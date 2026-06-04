@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RocaFast VR | Tienda Escolar Vicente Rocafuerte</title>
+  <style>
+    :root {
+      --red: #e32626;
+      --red-dark: #aa1616;
+      --yellow: #ffd34d;
+      --orange: #ff8a1d;
+      --green: #1f9d55;
+      --ink: #171717;
+      --muted: #636363;
+      --cream: #fff7e8;
+      --white: #ffffff;
+      --line: rgba(23, 23, 23, 0.12);
+      --shadow: 0 18px 45px rgba(130, 33, 17, 0.18);
+      --radius: 18px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 0 0, rgba(255, 211, 77, 0.38), transparent 28rem),
+        linear-gradient(180deg, #fffaf0 0%, #ffffff 45%, #fff7e8 100%);
+      overflow-x: hidden;
+    }
+
+    body.dark {
+      --ink: #fff7e8;
+      --muted: #d8cdbd;
+      --cream: #241712;
+      --white: #15110f;
+      --line: rgba(255, 247, 232, 0.16);
+      background:
+        radial-gradient(circle at 0 0, rgba(227, 38, 38, 0.26), transparent 28rem),
+        linear-gradient(180deg, #120d0b 0%, #1d130f 55%, #130d0b 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+    }
+
+    .top-offer {
+      background: var(--ink);
+      color: var(--cream);
+      text-align: center;
+      padding: 0.55rem 1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    body.dark .navbar {
+      background: rgba(21, 17, 15, 0.88);
+    }
+
+    .nav-wrap {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.8rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: max-content;
+      font-weight: 950;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-mark {
+      width: 54px;
+      height: 54px;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 10px 15px rgba(227, 38, 38, 0.24));
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .brand strong {
+      font-size: 1.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      padding: 0.65rem 0.8rem;
+      border-radius: 999px;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.92rem;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--yellow);
+      color: #28170b;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-weight: 900;
+      position: relative;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-2px);
+      background: var(--yellow);
+      color: #28170b;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: var(--red);
+      color: white;
+      font-size: 0.75rem;
+      border: 2px solid var(--white);
+    }
+
+    .hamburger {
+      display: none;
+    }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 112px);
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(23, 23, 23, 0.82) 0%, rgba(23, 23, 23, 0.72) 38%, rgba(227, 38, 38, 0.22) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='800' viewBox='0 0 1200 800'%3E%3Crect width='1200' height='800' fill='%23e32626'/%3E%3Cg opacity='.22'%3E%3Ccircle cx='970' cy='115' r='280' fill='%23ffd34d'/%3E%3Ccircle cx='160' cy='690' r='260' fill='%23ff8a1d'/%3E%3Cpath fill='%23fff7e8' d='M0 520c150-55 265 65 420 8s250-155 420-78 250 16 360-74v424H0z'/%3E%3C/g%3E%3Cg transform='translate(695 255)'%3E%3Cellipse cx='185' cy='335' rx='220' ry='42' fill='%23000' opacity='.22'/%3E%3Crect x='60' y='115' width='370' height='62' rx='31' fill='%23f5b658'/%3E%3Crect x='76' y='170' width='338' height='38' rx='19' fill='%2325a35a'/%3E%3Crect x='52' y='205' width='388' height='72' rx='36' fill='%23ffd34d'/%3E%3Crect x='70' y='258' width='354' height='58' rx='29' fill='%23733c19'/%3E%3Crect x='52' y='303' width='388' height='74' rx='37' fill='%23f5b658'/%3E%3Ccircle cx='126' cy='142' r='8' fill='%23fff7e8'/%3E%3Ccircle cx='205' cy='136' r='8' fill='%23fff7e8'/%3E%3Ccircle cx='282' cy='144' r='8' fill='%23fff7e8'/%3E%3Crect x='-20' y='260' width='72' height='150' rx='18' fill='%23e32626'/%3E%3Cpath d='M-10 246h52l-10 122H0z' fill='%23ffd34d'/%3E%3Cpath d='M16 236h52L50 372H22z' fill='%23ffd34d'/%3E%3Cpath d='M48 246h52L72 384H44z' fill='%23ffd34d'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      z-index: -2;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 130px;
+      background: linear-gradient(180deg, transparent, var(--white));
+      z-index: -1;
+    }
+
+    .hero-wrap {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 5rem 0 7rem;
+      color: white;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.75fr);
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      width: fit-content;
+      padding: 0.55rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 211, 77, 0.16);
+      color: var(--yellow);
+      border: 1px solid rgba(255, 211, 77, 0.38);
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(3.1rem, 7vw, 6.5rem);
+      line-height: 0.9;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+
+    .hero h1 span {
+      color: var(--yellow);
+      text-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-copy {
+      max-width: 650px;
+      margin-top: 1.35rem;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.65rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 48px;
+      padding: 0.85rem 1.15rem;
+      border-radius: 999px;
+      background: var(--red);
+      color: white;
+      font-weight: 950;
+      box-shadow: 0 14px 28px rgba(227, 38, 38, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px rgba(227, 38, 38, 0.34);
+      background: var(--red-dark);
+    }
+
+    .btn.secondary {
+      background: var(--yellow);
+      color: #28170b;
+      box-shadow: 0 14px 28px rgba(255, 211, 77, 0.25);
+    }
+
+    .btn.ghost {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: none;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(18px);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.22);
+    }
+
+    .deal-badge {
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--yellow), #fff1a8);
+      color: #28170b;
+      padding: 1.3rem;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .deal-badge strong {
+      font-size: 2.5rem;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .deal-badge p {
+      color: #5b3714;
+      line-height: 1.5;
+      font-weight: 700;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .time-box {
+      border-radius: 14px;
+      background: rgba(23, 23, 23, 0.88);
+      color: white;
+      text-align: center;
+      padding: 0.8rem 0.5rem;
+    }
+
+    .time-box b {
+      display: block;
+      font-size: 1.45rem;
+    }
+
+    .time-box span {
+      color: #ffd34d;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+
+    .section {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 4.8rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .section-kicker {
+      color: var(--red);
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      font-weight: 950;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1;
+      text-wrap: balance;
+    }
+
+    .section-head p {
+      max-width: 520px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 650;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: -4rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .stat {
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+    }
+
+    .stat b {
+      display: block;
+      font-size: 2rem;
+      color: var(--red);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .promo-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1rem;
+    }
+
+    .promo-card {
+      min-height: 250px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      background: var(--red);
+      color: white;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .promo-card::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -90px;
+      width: 270px;
+      height: 270px;
+      border-radius: 50%;
+      background: var(--yellow);
+      z-index: -1;
+    }
+
+    .promo-card.large {
+      display: grid;
+      grid-template-columns: 1fr 0.85fr;
+      align-items: center;
+      gap: 1rem;
+      background: linear-gradient(135deg, #e32626, #ff8a1d);
+    }
+
+    .promo-card h3 {
+      font-size: clamp(1.8rem, 3vw, 3rem);
+      line-height: 1;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+
+    .promo-card p {
+      max-width: 480px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 700;
+    }
+
+    .promo-price {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.25rem;
+      margin-top: 1rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 14px;
+      background: #171717;
+      color: var(--yellow);
+      font-weight: 950;
+    }
+
+    .promo-price strong {
+      font-size: 2rem;
+    }
+
+    .burger-art {
+      width: 100%;
+      max-width: 340px;
+      justify-self: center;
+      filter: drop-shadow(0 24px 28px rgba(69, 12, 12, 0.24));
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .filter-btn {
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      font-weight: 900;
+      transition: 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: 0 12px 30px rgba(60, 22, 10, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .product-visual {
+      min-height: 128px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #fff3c8, #ffdcb8);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-visual::before {
+      content: "";
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(227, 38, 38, 0.11);
+      right: -22px;
+      top: -20px;
+    }
+
+    .food-icon {
+      font-size: 3.3rem;
+      filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.14));
+    }
+
+    .product-card h3 {
+      font-size: 1.08rem;
+      line-height: 1.2;
+    }
+
+    .product-card p {
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 0.92rem;
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      border-radius: 999px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+      padding: 0.35rem 0.55rem;
+      color: var(--muted);
+      font-weight: 850;
+      font-size: 0.76rem;
+    }
+
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.3rem;
+    }
+
+    .price {
+      font-size: 1.45rem;
+      font-weight: 950;
+      color: var(--red);
+    }
+
+    .add-btn {
+      min-width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: #28170b;
+      font-size: 1.4rem;
+      font-weight: 950;
+      transition: 0.2s ease;
+    }
+
+    .add-btn:hover {
+      transform: rotate(8deg) scale(1.05);
+      background: var(--orange);
+      color: white;
+    }
+
+    .flyer-wrap {
+      display: grid;
+      grid-template-columns: 0.82fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .flyer {
+      min-height: 620px;
+      border-radius: 22px;
+      background:
+        linear-gradient(145deg, rgba(227, 38, 38, 0.92), rgba(255, 138, 29, 0.88)),
+        url("data:image/svg+xml,%3Csvg width='680' height='900' viewBox='0 0 680 900' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='680' height='900' fill='%23e32626'/%3E%3Ccircle cx='580' cy='100' r='220' fill='%23ffd34d' opacity='.85'/%3E%3Ccircle cx='60' cy='780' r='260' fill='%23ff8a1d' opacity='.75'/%3E%3Cpath d='M0 610c120-70 220 20 340-40s190-130 340-70v400H0z' fill='%23fff7e8' opacity='.22'/%3E%3C/svg%3E");
+      background-size: cover;
+      color: white;
+      box-shadow: 0 25px 70px rgba(227, 38, 38, 0.28);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .flyer::after {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 3px dashed rgba(255, 255, 255, 0.42);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .flyer-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .flyer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 950;
+    }
+
+    .flyer-logo svg {
+      width: 58px;
+      height: 58px;
+    }
+
+    .flyer-code {
+      background: #171717;
+      color: var(--yellow);
+      padding: 0.7rem 0.9rem;
+      border-radius: 14px;
+      font-weight: 950;
+      text-align: center;
+    }
+
+    .flyer-main {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 1.5rem 0;
+    }
+
+    .flyer-main h3 {
+      font-size: clamp(3.1rem, 7vw, 5rem);
+      line-height: 0.85;
+      text-transform: uppercase;
+      text-shadow: 0 8px 0 rgba(0, 0, 0, 0.16);
+    }
+
+    .flyer-main h3 span {
+      color: var(--yellow);
+    }
+
+    .flyer-main p {
+      width: min(420px, 100%);
+      margin: 1rem auto;
+      line-height: 1.55;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .flyer-burger {
+      width: min(340px, 84%);
+      margin: 0 auto;
+      display: block;
+      filter: drop-shadow(0 30px 25px rgba(0, 0, 0, 0.26));
+    }
+
+    .flyer-bottom {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+
+    .flyer-mini {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 16px;
+      padding: 0.9rem;
+      backdrop-filter: blur(12px);
+      font-weight: 900;
+    }
+
+    .flyer-info {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: 0 12px 30px rgba(60, 22, 10, 0.08);
+    }
+
+    .info-card h3 {
+      color: var(--red);
+      margin-bottom: 0.55rem;
+    }
+
+    .info-card p,
+    .info-card li {
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 650;
+    }
+
+    .info-card ul {
+      padding-left: 1.15rem;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .story-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      min-height: 210px;
+      box-shadow: 0 12px 30px rgba(60, 22, 10, 0.08);
+    }
+
+    .story-card b {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--yellow);
+      color: #28170b;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .story-card h3 {
+      margin-bottom: 0.6rem;
+    }
+
+    .story-card p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 650;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 1rem;
+    }
+
+    .contact-panel,
+    .order-panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.2rem;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 0.8rem;
+      align-items: start;
+      padding: 0.9rem;
+      border-radius: 14px;
+      background: var(--cream);
+      border: 1px solid var(--line);
+    }
+
+    .contact-item b {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--red);
+      color: white;
+    }
+
+    .contact-item span {
+      display: block;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 0.15rem;
+      line-height: 1.45;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: grid;
+      gap: 0.35rem;
+      color: var(--muted);
+      font-weight: 850;
+      font-size: 0.9rem;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--cream);
+      color: var(--ink);
+      padding: 0.9rem;
+      outline: 0;
+      transition: 0.2s ease;
+    }
+
+    textarea {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px rgba(227, 38, 38, 0.12);
+    }
+
+    .cart-drawer {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(420px, 100%);
+      z-index: 60;
+      background: var(--white);
+      border-left: 1px solid var(--line);
+      transform: translateX(105%);
+      transition: transform 0.28s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -18px 0 55px rgba(0, 0, 0, 0.2);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-head {
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-items {
+      padding: 1rem;
+      display: grid;
+      gap: 0.75rem;
+      overflow: auto;
+      flex: 1;
+    }
+
+    .cart-empty {
+      color: var(--muted);
+      text-align: center;
+      margin: auto;
+      line-height: 1.5;
+      font-weight: 750;
+    }
+
+    .cart-line {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.7rem;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 0.8rem;
+      background: var(--cream);
+    }
+
+    .cart-line p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 0.2rem;
+      font-weight: 700;
+    }
+
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .qty button {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--cream);
+      font-weight: 950;
+    }
+
+    .cart-foot {
+      padding: 1rem;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 950;
+      font-size: 1.2rem;
+    }
+
+    .total strong {
+      color: var(--red);
+      font-size: 1.7rem;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 120%);
+      z-index: 80;
+      background: var(--ink);
+      color: var(--cream);
+      padding: 0.9rem 1rem;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      font-weight: 900;
+      transition: 0.25s ease;
+      text-align: center;
+      max-width: calc(100% - 2rem);
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+    }
+
+    footer {
+      background: #171717;
+      color: white;
+      padding: 2rem 0;
+    }
+
+    .footer-wrap {
+      width: min(var(--max), calc(100% - 2rem));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-wrap p {
+      color: rgba(255, 255, 255, 0.72);
+      line-height: 1.45;
+    }
+
+    @media (max-width: 980px) {
+      .hamburger {
+        display: inline-grid;
+      }
+
+      .nav-links {
+        position: absolute;
+        inset: 74px 1rem auto;
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 0.75rem;
+        display: none;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: grid;
+      }
+
+      .nav-links a {
+        width: 100%;
+      }
+
+      .hero-wrap,
+      .promo-card.large,
+      .promo-grid,
+      .flyer-wrap,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .stats,
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .top-offer {
+        font-size: 0.82rem;
+      }
+
+      .brand strong {
+        font-size: 1rem;
+      }
+
+      .logo-mark {
+        width: 46px;
+        height: 46px;
+      }
+
+      .hero-wrap {
+        padding: 3.5rem 0 6rem;
+      }
+
+      h1 {
+        font-size: clamp(2.6rem, 18vw, 4rem);
+      }
+
+      .section {
+        padding: 3.5rem 0;
+      }
+
+      .section-head {
+        display: grid;
+      }
+
+      .stats,
+      .product-grid,
+      .flyer-bottom,
+      form {
+        grid-template-columns: 1fr;
+      }
+
+      .flyer {
+        min-height: 560px;
+        padding: 1rem;
+      }
+
+      .flyer::after {
+        inset: 12px;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .top-offer,
+      .navbar,
+      .hero,
+      .stats,
+      #promociones,
+      #productos,
+      #nosotros,
+      #contacto,
+      footer,
+      .cart-drawer,
+      .toast,
+      .flyer-info,
+      .section-head,
+      .btn {
+        display: none !important;
+      }
+
+      #volante {
+        padding: 0;
+        width: 100%;
+      }
+
+      .flyer-wrap {
+        display: block;
+      }
+
+      .flyer {
+        min-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-offer">Promo de apertura: compra 2 productos y recibe 10% de descuento en tu pedido escolar.</div>
+
+  <header class="navbar">
+    <div class="nav-wrap">
+      <a class="brand" href="#inicio" aria-label="Inicio RocaFast VR">
+        <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="47" fill="#e32626" />
+          <circle cx="50" cy="50" r="38" fill="#ffd34d" />
+          <path d="M25 54c2-15 15-26 32-23 13 2 20 10 21 23H25z" fill="#8a3f16" />
+          <path d="M23 55h56c5 0 9 4 9 9s-4 9-9 9H23c-5 0-9-4-9-9s4-9 9-9z" fill="#fff7e8" />
+          <path d="M27 63h48" stroke="#1f9d55" stroke-width="7" stroke-linecap="round" />
+          <text x="50" y="47" text-anchor="middle" fill="#fff7e8" font-family="Arial" font-size="22" font-weight="900">VR</text>
+        </svg>
+        <div>
+          <strong>RocaFast VR</strong>
+          <span>Vicente Rocafuerte</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#inicio" class="active">Inicio</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#promociones">Promos</a></li>
+          <li><a href="#volante">Volante</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeBtn" aria-label="Cambiar tema" title="Cambiar tema">◐</button>
+        <button class="icon-btn" id="cartBtn" aria-label="Abrir pedido" title="Abrir pedido">🛒<span class="cart-count" id="cartCount">0</span></button>
+        <button class="icon-btn hamburger" id="menuBtn" aria-label="Abrir menú" title="Abrir menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-wrap">
+        <div>
+          <div class="eyebrow">Tienda escolar de comida rápida</div>
+          <h1>El recreo sabe <span>mejor</span></h1>
+          <p class="hero-copy">
+            Bienvenidos a RocaFast VR, la tienda escolar de la réplica Vicente Rocafuerte.
+            Comida rápida, fresca, económica y lista para darle energía a tu día de clases.
+          </p>
+          <div class="hero-buttons">
+            <a class="btn secondary" href="#productos">Ver productos</a>
+            <a class="btn ghost" href="#volante">Ver volante</a>
+            <button class="btn" id="quickPromo">Armar combo rápido</button>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Oferta destacada">
+          <div class="deal-badge">
+            <span class="section-kicker">Slogan oficial</span>
+            <strong>Sabor que activa tu recreo</strong>
+            <p>Hamburguesa Rocafuerte + papas + bebida desde $3.50. Oferta especial para estudiantes.</p>
+            <div class="countdown" aria-label="Contador de promoción">
+              <div class="time-box"><b id="hours">02</b><span>Horas</span></div>
+              <div class="time-box"><b id="minutes">00</b><span>Min</span></div>
+              <div class="time-box"><b id="seconds">00</b><span>Seg</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section stats" aria-label="Datos de RocaFast VR">
+      <div class="stat"><b>10</b><span>productos principales</span></div>
+      <div class="stat"><b>$1</b><span>opciones desde un dólar</span></div>
+      <div class="stat"><b>3</b><span>combos promocionales</span></div>
+      <div class="stat"><b>VR</b><span>identidad del colegio</span></div>
+    </section>
+
+    <section class="section" id="promociones">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Promociones</p>
+          <h2>Ofertas listas para vender más</h2>
+        </div>
+        <p>Promociones pensadas para el recreo: rápidas, llamativas y con precios accesibles para estudiantes.</p>
+      </div>
+
+      <div class="promo-grid">
+        <article class="promo-card large">
+          <div>
+            <h3>Combo Recreo VR</h3>
+            <p>Hamburguesa Rocafuerte, papas crujientes y bebida natural. Ideal para estudiantes con poco tiempo y mucha hambre.</p>
+            <div class="promo-price"><span>Solo</span><strong>$3.50</strong></div>
+          </div>
+          <svg class="burger-art" viewBox="0 0 420 330" aria-hidden="true">
+            <ellipse cx="210" cy="292" rx="160" ry="24" fill="rgba(0,0,0,.18)" />
+            <rect x="70" y="88" width="280" height="54" rx="27" fill="#f5b658" />
+            <circle cx="128" cy="108" r="7" fill="#fff7e8" />
+            <circle cx="194" cy="102" r="7" fill="#fff7e8" />
+            <circle cx="265" cy="110" r="7" fill="#fff7e8" />
+            <path d="M70 138h280v35c-65 20-105-14-157 3-50 17-91 15-123-4z" fill="#1f9d55" />
+            <rect x="54" y="168" width="312" height="62" rx="31" fill="#ffd34d" />
+            <rect x="70" y="218" width="280" height="48" rx="24" fill="#713817" />
+            <rect x="54" y="252" width="312" height="58" rx="29" fill="#f5b658" />
+          </svg>
+        </article>
+
+        <article class="promo-card">
+          <h3>2x1 en jugos</h3>
+          <p>Todos los viernes: compra un jugo natural y comparte otro con tu compañero.</p>
+          <div class="promo-price"><span>Desde</span><strong>$1.00</strong></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="productos">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Lista de productos</p>
+          <h2>Menú principal</h2>
+        </div>
+        <p>Selecciona una categoría, añade productos al pedido y mira el total en el carrito interactivo.</p>
+      </div>
+
+      <div class="filters" aria-label="Filtros de productos">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="combos">Combos</button>
+        <button class="filter-btn" data-filter="salado">Salado</button>
+        <button class="filter-btn" data-filter="bebidas">Bebidas</button>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="section" id="volante">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Volante publicitario</p>
+          <h2>Publicidad para promocionarnos</h2>
+        </div>
+        <p>Este volante está diseñado para verse llamativo en la web o imprimirse desde el navegador.</p>
+      </div>
+
+      <div class="flyer-wrap">
+        <article class="flyer" aria-label="Volante publicitario de RocaFast VR">
+          <div class="flyer-top">
+            <div class="flyer-logo">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="47" fill="#171717" />
+                <circle cx="50" cy="50" r="37" fill="#ffd34d" />
+                <text x="50" y="58" text-anchor="middle" fill="#e32626" font-family="Arial" font-size="34" font-weight="900">VR</text>
+              </svg>
+              <div>
+                <div>RocaFast VR</div>
+                <small>Réplica Vicente Rocafuerte</small>
+              </div>
+            </div>
+            <div class="flyer-code">PROMO<br>VR10</div>
+          </div>
+
+          <div class="flyer-main">
+            <h3>Come rápido,<br><span>vive el recreo</span></h3>
+            <p>Hamburguesas, salchipapas, hot dogs, nachos, bebidas naturales y combos escolares con sabor de cadena famosa.</p>
+            <svg class="flyer-burger" viewBox="0 0 420 300" aria-hidden="true">
+              <ellipse cx="210" cy="270" rx="150" ry="22" fill="rgba(0,0,0,.22)" />
+              <rect x="64" y="62" width="292" height="58" rx="29" fill="#f5b658" />
+              <circle cx="124" cy="84" r="7" fill="#fff7e8" />
+              <circle cx="200" cy="78" r="7" fill="#fff7e8" />
+              <circle cx="284" cy="88" r="7" fill="#fff7e8" />
+              <rect x="48" y="122" width="324" height="44" rx="22" fill="#1f9d55" />
+              <rect x="62" y="156" width="296" height="58" rx="29" fill="#ffd34d" />
+              <rect x="78" y="203" width="264" height="44" rx="22" fill="#743718" />
+              <rect x="58" y="232" width="304" height="54" rx="27" fill="#f5b658" />
+            </svg>
+          </div>
+
+          <div class="flyer-bottom">
+            <div class="flyer-mini">Combo Recreo: $3.50</div>
+            <div class="flyer-mini">Descuento estudiantil: 10%</div>
+            <div class="flyer-mini">Atención en recreo</div>
+            <div class="flyer-mini">Pedidos por curso</div>
+          </div>
+        </article>
+
+        <div class="flyer-info">
+          <div class="info-card">
+            <h3>Logotipo creado</h3>
+            <p>El logo usa las letras VR por Vicente Rocafuerte, colores rojo y amarillo para transmitir energía, hambre y alegría, más una hamburguesa como símbolo de comida rápida escolar.</p>
+          </div>
+          <div class="info-card">
+            <h3>Cómo usar el volante</h3>
+            <ul>
+              <li>Imprimirlo desde el navegador con el botón de abajo.</li>
+              <li>Publicarlo en grupos del curso o redes del proyecto.</li>
+              <li>Usar el código VR10 para promocionar el descuento.</li>
+            </ul>
+          </div>
+          <button class="btn" id="printFlyer">Imprimir volante</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="nosotros">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Menú institucional</p>
+          <h2>Misión, visión e historia</h2>
+        </div>
+        <p>La tienda se presenta como un proyecto escolar ordenado, responsable y con identidad propia.</p>
+      </div>
+
+      <div class="story-grid">
+        <article class="story-card">
+          <b>1</b>
+          <h3>Misión</h3>
+          <p>Ofrecer comida rápida escolar deliciosa, higiénica y accesible, brindando atención amable y rápida a los estudiantes de la réplica Vicente Rocafuerte.</p>
+        </article>
+        <article class="story-card">
+          <b>2</b>
+          <h3>Visión</h3>
+          <p>Ser reconocidos como la tienda escolar favorita por su sabor, creatividad, promociones y compromiso con una experiencia positiva durante el recreo.</p>
+        </article>
+        <article class="story-card">
+          <b>3</b>
+          <h3>Historia</h3>
+          <p>RocaFast VR nace como proyecto interdisciplinario en diseño web, creando una marca escolar inspirada en cadenas alimenticias famosas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Contacto</p>
+          <h2>Pedidos y atención</h2>
+        </div>
+        <p>Formulario demostrativo para recibir sugerencias, pedidos por curso o mensajes para el proyecto.</p>
+      </div>
+
+      <div class="contact-grid">
+        <aside class="contact-panel">
+          <h3>Información de la tienda</h3>
+          <div class="contact-list">
+            <div class="contact-item"><b>VR</b><div><strong>Ubicación</strong><span>Réplica Vicente Rocafuerte, zona de tienda escolar.</span></div></div>
+            <div class="contact-item"><b>@</b><div><strong>Correo</strong><span>rocafastvr@colegio.edu.ec</span></div></div>
+            <div class="contact-item"><b>#</b><div><strong>Horario</strong><span>Lunes a viernes durante el recreo y actividades escolares.</span></div></div>
+            <div class="contact-item"><b>10</b><div><strong>Promoción</strong><span>Usa el código VR10 para descuento estudiantil.</span></div></div>
+          </div>
+        </aside>
+
+        <section class="order-panel">
+          <h3>Enviar mensaje</h3>
+          <form id="contactForm">
+            <label>Nombre
+              <input type="text" name="nombre" placeholder="Tu nombre" required />
+            </label>
+            <label>Curso
+              <input type="text" name="curso" placeholder="Ejemplo: 2do BGU" required />
+            </label>
+            <label class="full">Tipo de mensaje
+              <select name="tipo">
+                <option>Pedido escolar</option>
+                <option>Sugerencia</option>
+                <option>Promoción por curso</option>
+              </select>
+            </label>
+            <label class="full">Mensaje
+              <textarea name="mensaje" placeholder="Escribe tu pedido o sugerencia..." required></textarea>
+            </label>
+            <button class="btn full" type="submit">Enviar mensaje</button>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de pedido">
+    <div class="cart-head">
+      <h3>Tu pedido</h3>
+      <button class="icon-btn" id="closeCart" aria-label="Cerrar carrito">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+      <button class="btn" id="checkoutBtn">Confirmar pedido demo</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">Producto agregado</div>
+
+  <footer>
+    <div class="footer-wrap">
+      <div class="brand">
+        <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="47" fill="#e32626" />
+          <circle cx="50" cy="50" r="38" fill="#ffd34d" />
+          <text x="50" y="58" text-anchor="middle" fill="#e32626" font-family="Arial" font-size="34" font-weight="900">VR</text>
+        </svg>
+        <div>
+          <strong>RocaFast VR</strong>
+          <span>Sabor que activa tu recreo</span>
+        </div>
+      </div>
+                  <p>Integrantes:Jordy Vera Vera (Desarrollador web).   
+                                 Allison Seixas Sanchéz(Diseñador Gráfico).  
+                                 Jeremías Suaréz sanchéz(Gestor de Contenido).  
+                                 Alexander Domínguez Borbor(Coordinador de Proyecto).  </p>
+      <p>Proyecto interdisciplinario de diseño web.</p>
+    </div>
+  </footer>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "Hamburguesa Rocafuerte",
+        category: "salado",
+        price: 2.50,
+        icon: "🍔",
+        desc: "Pan suave, carne sazonada, queso, lechuga, tomate y salsa especial VR.",
+        tags: ["Más vendida", "Con queso"]
+      },
+      {
+        id: 2,
+        name: "Salchipapa VR",
+        category: "salado",
+        price: 1.75,
+        icon: "🍟",
+        desc: "Papas doradas con salchicha, mayonesa, ketchup y toque crujiente.",
+        tags: ["Crujiente", "Popular"]
+      },
+      {
+        id: 3,
+        name: "Hot Dog Criollo",
+        category: "salado",
+        price: 1.50,
+        icon: "🌭",
+        desc: "Pan fresco, salchicha, papitas, salsas y cebolla opcional.",
+        tags: ["Rápido", "Económico"]
+      },
+      {
+        id: 4,
+        name: "Nachos Estudiantiles",
+        category: "salado",
+        price: 2.00,
+        icon: "🧀",
+        desc: "Nachos con queso fundido, salsa de tomate y topping crocante.",
+        tags: ["Compartible", "Queso"]
+      },
+      {
+        id: 5,
+        name: "Sándwich Pollo Crispy",
+        category: "salado",
+        price: 2.25,
+        icon: "🥪",
+        desc: "Pollo apanado, lechuga fresca, queso y aderezo de la casa.",
+        tags: ["Crocante", "Fresco"]
+      },
+      {
+        id: 6,
+        name: "Wrap Deportivo",
+        category: "salado",
+        price: 2.00,
+        icon: "🌯",
+        desc: "Tortilla enrollada con pollo, vegetales, queso y salsa ligera.",
+        tags: ["Ligero", "Energía"]
+      },
+      {
+        id: 7,
+        name: "Pizza Express",
+        category: "salado",
+        price: 1.50,
+        icon: "🍕",
+        desc: "Porción caliente con queso, salsa de tomate y orégano.",
+        tags: ["Caliente", "Express"]
+      },
+      {
+        id: 8,
+        name: "Papas Cheddar",
+        category: "salado",
+        price: 1.80,
+        icon: "🥔",
+        desc: "Papas fritas con salsa cheddar cremosa y topping de maíz tostado.",
+        tags: ["Cremoso", "Snack"]
+      },
+      {
+        id: 9,
+        name: "Jugo Natural",
+        category: "bebidas",
+        price: 1.00,
+        icon: "🥤",
+        desc: "Bebida natural de fruta de temporada, fría y refrescante.",
+        tags: ["Natural", "Frío"]
+      },
+      {
+        id: 10,
+        name: "Combo Recreo",
+        category: "combos",
+        price: 3.50,
+        icon: "⭐",
+        desc: "Hamburguesa Rocafuerte, papas pequeñas y jugo natural.",
+        tags: ["Promo", "Ahorro"]
+      }
+    ];
+
+    const cart = new Map();
+    const productGrid = document.getElementById("productGrid");
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+    const cartCount = document.getElementById("cartCount");
+    const cartDrawer = document.getElementById("cartDrawer");
+    const toast = document.getElementById("toast");
+
+    function money(value) {
+      return "$" + value.toFixed(2);
+    }
+
+    function renderProducts(filter = "todos") {
+      const visible = filter === "todos" ? products : products.filter(product => product.category === filter);
+      productGrid.innerHTML = visible.map(product => `
+        <article class="product-card">
+          <div class="product-visual"><span class="food-icon">${product.icon}</span></div>
+          <h3>${product.name}</h3>
+          <p>${product.desc}</p>
+          <div class="tags">${product.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
+          <div class="card-bottom">
+            <span class="price">${money(product.price)}</span>
+            <button class="add-btn" aria-label="Agregar ${product.name}" data-id="${product.id}">+</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function addToCart(id) {
+      const product = products.find(item => item.id === id);
+      const current = cart.get(id) || { product, qty: 0 };
+      current.qty += 1;
+      cart.set(id, current);
+      renderCart();
+      showToast(product.name + " agregado al pedido");
+    }
+
+    function updateQty(id, change) {
+      const item = cart.get(id);
+      if (!item) return;
+      item.qty += change;
+      if (item.qty <= 0) cart.delete(id);
+      renderCart();
+    }
+
+    function renderCart() {
+      const items = Array.from(cart.values());
+      const totalQty = items.reduce((sum, item) => sum + item.qty, 0);
+      const total = items.reduce((sum, item) => sum + item.product.price * item.qty, 0);
+
+      cartCount.textContent = totalQty;
+      cartTotal.textContent = money(total);
+
+      if (!items.length) {
+        cartItems.innerHTML = `<p class="cart-empty">Tu pedido está vacío. Agrega productos del menú para calcular el total.</p>`;
+        return;
+      }
+
+      cartItems.innerHTML = items.map(item => `
+        <div class="cart-line">
+          <div>
+            <strong>${item.product.name}</strong>
+            <p>${money(item.product.price)} x ${item.qty} = ${money(item.product.price * item.qty)}</p>
+          </div>
+          <div class="qty">
+            <button aria-label="Quitar uno" data-minus="${item.product.id}">-</button>
+            <strong>${item.qty}</strong>
+            <button aria-label="Agregar uno" data-plus="${item.product.id}">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.addEventListener("click", event => {
+      const addButton = event.target.closest("[data-id]");
+      const minusButton = event.target.closest("[data-minus]");
+      const plusButton = event.target.closest("[data-plus]");
+      const filterButton = event.target.closest("[data-filter]");
+
+      if (addButton) addToCart(Number(addButton.dataset.id));
+      if (minusButton) updateQty(Number(minusButton.dataset.minus), -1);
+      if (plusButton) updateQty(Number(plusButton.dataset.plus), 1);
+
+      if (filterButton) {
+        document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+        filterButton.classList.add("active");
+        renderProducts(filterButton.dataset.filter);
+      }
+    });
+
+    document.getElementById("cartBtn").addEventListener("click", () => cartDrawer.classList.add("open"));
+    document.getElementById("closeCart").addEventListener("click", () => cartDrawer.classList.remove("open"));
+    document.getElementById("menuBtn").addEventListener("click", () => document.getElementById("navLinks").classList.toggle("open"));
+    document.getElementById("themeBtn").addEventListener("click", () => document.body.classList.toggle("dark"));
+    document.getElementById("printFlyer").addEventListener("click", () => window.print());
+
+    document.getElementById("quickPromo").addEventListener("click", () => {
+      addToCart(10);
+      cartDrawer.classList.add("open");
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (!cart.size) {
+        showToast("Primero agrega productos al pedido");
+        return;
+      }
+      showToast("Pedido demo confirmado. Total: " + cartTotal.textContent);
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      event.currentTarget.reset();
+      showToast("Mensaje enviado correctamente");
+    });
+
+    const navLinks = [...document.querySelectorAll(".nav-links a")];
+    const sections = navLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+
+    window.addEventListener("scroll", () => {
+      const current = sections.findLast(section => window.scrollY >= section.offsetTop - 150);
+      if (!current) return;
+      navLinks.forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + current.id);
+      });
+    });
+
+    let secondsLeft = 2 * 60 * 60;
+    setInterval(() => {
+      secondsLeft = secondsLeft > 0 ? secondsLeft - 1 : 2 * 60 * 60;
+      const h = Math.floor(secondsLeft / 3600);
+      const m = Math.floor((secondsLeft % 3600) / 60);
+      const s = secondsLeft % 60;
+      document.getElementById("hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
+    }, 1000);
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
